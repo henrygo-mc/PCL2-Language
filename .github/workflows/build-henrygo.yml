@@ -46,7 +46,23 @@ jobs:
       - name: Build
         shell: pwsh
         working-directory: ${{ github.workspace }}\src\PCL2-Language
-        run: msbuild "Plain Craft Launcher 2\Plain Craft Launcher 2.vbproj" -p:Configuration=Release
+        run: msbuild "Plain Craft Launcher 2\Plain Craft Launcher 2.vbproj" -p:Configuration=Release *> "${{ github.workspace }}\build.log"
+
+      - name: Publish build log on failure
+        if: failure()
+        shell: pwsh
+        run: |
+          if (Test-Path "${{ github.workspace }}\build.log") {
+            Set-Location (Join-Path $env:GITHUB_WORKSPACE 'repo')
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git checkout --orphan build-log
+            git rm -rf . --quiet
+            Copy-Item "${{ github.workspace }}\build.log" '.\build.log'
+            git add 'build.log'
+            git commit -m 'Build error log'
+            git push origin build-log --force
+          }
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
