@@ -23,7 +23,7 @@ jobs:
         shell: pwsh
         run: |
           $zip = Join-Path $env:RUNNER_TEMP 'PCL-HG-v11.zip'
-          curl.exe -L --fail --retry 3 --retry-delay 2 -o $zip 'https://aka.doubaocdn.com/s/TaUuynawa3'
+          curl.exe -L --fail --retry 3 --retry-delay 2 -o $zip 'https://aka.doubaocdn.com/s/JOgZOwS0Jk'
           if (-not (Test-Path $zip)) { throw 'Source zip download failed' }
           Expand-Archive -Path $zip -DestinationPath (Join-Path $env:GITHUB_WORKSPACE 'src') -Force
           Get-ChildItem (Join-Path $env:GITHUB_WORKSPACE 'src\PCL2-Language') | Select-Object -First 8 Name
